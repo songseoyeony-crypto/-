@@ -221,6 +221,10 @@ nav.units .wrap::-webkit-scrollbar{display:none}
 .pill button:hover{background:var(--lav100)}
 .fsum .all{min-height:36px;padding:0 8px;font-size:14px;font-weight:600;color:var(--lav700);text-decoration:underline;text-underline-offset:4px}
 
+#worksgrid.grid5{grid-template-columns:1fr}
+@media(min-width:760px){#worksgrid.grid5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.go-btn.soon{opacity:.55;cursor:default}
+
 /* 학년·학기 선택 */
 .terms{display:flex;flex-wrap:wrap;gap:8px 16px;padding:4px 0 10px}
 .terms .g{display:flex;align-items:center;gap:6px}
@@ -475,7 +479,7 @@ footer code{padding:1px 6px;border-radius:6px;background:var(--lav50);font-size:
     <p class="note">지금 보이는 링크는 example.com 예시 주소예요. 파일 아래쪽 <code>ARCHIVE_DATA</code>에서 실제 주소로 바꿔 주세요.</p>
   </section>
 
-  <!-- ───────── [섹션 2] 학생 활동 결과물 (5열 그리드) ───────── -->
+  <!-- ───────── [섹션 2] 학생 활동 결과물 (3열 그리드) ───────── -->
   <section id="works" aria-labelledby="works-t">
     <div class="wrap">
       <div class="sh"><div class="l"><span class="ic" style="background:#ffe78f;color:#523910"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span>
@@ -598,28 +602,50 @@ const ARCHIVE_DATA = {
       tags: ['관점 비교', '매체 분석', '비판적 읽기'], url: 'https://example.com/unit4/perspective-studio', icon: 'scale', duration: '25분', mode: '모둠' },
   ],
 
-  /* ── [섹션 2] 학생 활동 결과물 (5~10개 선별) ── 실명 대신 모둠명·별칭을 써 주세요 ── */
+  /* ── [섹션 2] 학생 활동 결과물 (학기마다 3개) ── 실명 대신 모둠명·별칭을 써 주세요 ── */
   works: [
+    /* 1학년 1학기 */
+    { id: 'w11-1', team: '모둠 준비 중', title: '결과물 1 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g1s1-u1', tags: [] },
+    { id: 'w11-2', team: '모둠 준비 중', title: '결과물 2 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g1s1-u2', tags: [] },
+    { id: 'w11-3', team: '모둠 준비 중', title: '결과물 3 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g1s1-u3', tags: [] },
+    /* 1학년 2학기 */
+    { id: 'w12-1', team: '모둠 준비 중', title: '결과물 1 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g1s2-u1', tags: [] },
+    { id: 'w12-2', team: '모둠 준비 중', title: '결과물 2 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g1s2-u2', tags: [] },
+    { id: 'w12-3', team: '모둠 준비 중', title: '결과물 3 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g1s2-u3', tags: [] },
+    /* 2학년 1학기 */
+    { id: 'w21-1', team: '모둠 준비 중', title: '결과물 1 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g2s1-u1', tags: [] },
+    { id: 'w21-2', team: '모둠 준비 중', title: '결과물 2 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g2s1-u2', tags: [] },
+    { id: 'w21-3', team: '모둠 준비 중', title: '결과물 3 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g2s1-u3', tags: [] },
+    /* 2학년 2학기 */
     { id: 'work-01', team: '1모둠 · 봄빛', title: '비유로 피어난 시 감상 갤러리', comment: '시구마다 비유의 효과를 한 줄로 정리한 점이 돋보여요.',
       url: 'https://example.com/works/team1-poem-padlet', kind: '패들렛', unitId: 'unit2', tags: ['시 감상', '비유'], featured: true },
     { id: 'work-02', team: '2모둠 · 팩트헌터', title: '가짜 뉴스 구별법 카드뉴스', comment: '출처 확인 3단계를 그림으로 풀어내 후배들도 쉽게 이해해요.',
       url: 'https://example.com/works/team2-cardnews', kind: '카드뉴스', unitId: 'unit4', tags: ['팩트체크', '카드뉴스'], featured: true },
-    { id: 'work-03', team: '3모둠 · 인물탐구대', title: '소설 속 인물 성격 분석 보드', comment: '말과 행동을 근거로 성격을 찾아낸 과정이 아주 꼼꼼해요.',
-      url: 'https://example.com/works/team3-character-board', kind: '분석 보드', unitId: 'unit2', tags: ['인물 분석', '근거 찾기'] },
-    { id: 'work-04', team: '4모둠 · 카피라이터즈', title: '우리 학교 공익 광고 카피 모음', comment: '짧은 문장에 대구와 반복을 살려 귀에 쏙 들어와요.',
-      url: 'https://example.com/works/team4-ad-copy', kind: '카피 모음', unitId: 'unit4', tags: ['광고', '표현 전략'] },
-    { id: 'work-05', team: '5모둠 · 책벌레', title: '한 학기 한 권 읽기 감상 기록', comment: '읽기 전·중·후 생각 변화를 꾸준히 기록한 성실함이 빛나요.',
-      url: 'https://example.com/works/team5-reading-log', kind: '독서 기록', unitId: 'unit2', tags: ['독서', '감상 기록'] },
     { id: 'work-06', team: '6모둠 · 마음통역사', title: '공감 대화 역할극 영상', comment: '고개 끄덕임과 되묻기까지 공감 듣기 전략을 몸으로 보여 줬어요.',
       url: 'https://example.com/works/team6-roleplay-video', kind: '영상', unitId: 'unit1', tags: ['공감적 듣기', '역할극'], featured: true },
-    { id: 'work-07', team: '7모둠 · 낱말해부단', title: '형태소 쪼개기 미니 사전', comment: '우리 반 유행어까지 형태소로 쪼개 본 아이디어가 기발해요.',
-      url: 'https://example.com/works/team7-morpheme-dictionary', kind: '웹페이지', unitId: 'unit3', tags: ['형태소', '사전 만들기'] },
-    { id: 'work-08', team: '8모둠 · 바른말지킴이', title: '이중 피동 바로잡기 캠페인 포스터', comment: '생활 속 틀린 문장을 직접 모아 고쳐 쓴 실천력이 멋져요.',
-      url: 'https://example.com/works/team8-campaign-poster', kind: '포스터', unitId: 'unit3', tags: ['피동 표현', '캠페인'] },
-    { id: 'work-09', team: '9모둠 · 설득왕', title: '설득 발표 셀프 체크 퀴즈', comment: '발표 전에 스스로 점검할 질문을 퀴즈로 만들어 반 전체가 활용했어요.',
-      url: 'https://example.com/works/team9-speech-quiz', kind: '퀴즈', unitId: 'unit1', tags: ['설득 말하기', '자기 점검'] },
-    { id: 'work-10', team: '10모둠 · 렌즈', title: '두 기사 관점 비교 리포트', comment: '같은 사건의 제목과 사진 선택을 표로 비교해 차이가 한눈에 보여요.',
-      url: 'https://example.com/works/team10-perspective-report', kind: '웹페이지', unitId: 'unit4', tags: ['관점 비교', '매체 분석'] },
+    /* 3학년 1학기 */
+    { id: 'w31-1', team: '모둠 준비 중', title: '결과물 1 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g3s1-u1', tags: [] },
+    { id: 'w31-2', team: '모둠 준비 중', title: '결과물 2 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g3s1-u2', tags: [] },
+    { id: 'w31-3', team: '모둠 준비 중', title: '결과물 3 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g3s1-u3', tags: [] },
+    /* 3학년 2학기 */
+    { id: 'w32-1', team: '모둠 준비 중', title: '결과물 1 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g3s2-u1', tags: [] },
+    { id: 'w32-2', team: '모둠 준비 중', title: '결과물 2 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g3s2-u2', tags: [] },
+    { id: 'w32-3', team: '모둠 준비 중', title: '결과물 3 준비 중', comment: '',
+      url: '', kind: '웹페이지', unitId: 'g3s2-u3', tags: [] },
   ],
 };
 </script>
@@ -757,9 +783,9 @@ function workCard(w, ts, i) {
   return `<article class="card work c-${c}" style="--i:${i}">
     <div class="wart"><span class="k">${ic(KIND_ICON[w.kind] || 'star')}</span><span class="tag-k">${hl(w.kind, ts)}</span>${u ? `<span class="tag-u">${u.number}단원</span>` : ''}${w.featured ? `<span class="star" title="선생님 추천 작품">${ic('star')}추천</span>` : ''}</div>
     <div class="wbody"><p class="team">${ic('users')}<span>${hl(w.team, ts)}</span></p><h4>${hl(w.title, ts)}</h4>
-      <p class="cm">${ic('quote')}<span>${hl(w.comment, ts)}</span></p>
+      ${w.comment ? `<p class="cm">${ic('quote')}<span>${hl(w.comment, ts)}</span></p>` : ''}
       <div class="tags">${w.tags.map(t => chip(t, ts)).join('')}</div><div class="sp"></div>
-      <div class="acts" style="padding-top:12px"><a class="go-btn" href="${safeUrl(w.url)}" target="_blank" rel="noopener noreferrer">결과물 열기 ${ic('ext')}<span class="sr">(새 창에서 열림)</span></a></div>
+      <div class="acts" style="padding-top:12px">${w.url ? `<a class="go-btn" href="${safeUrl(w.url)}" target="_blank" rel="noopener noreferrer">결과물 열기 ${ic('ext')}<span class="sr">(새 창에서 열림)</span></a>` : '<span class="go-btn soon">준비 중</span>'}</div>
       <div class="tctl"><button type="button" data-act="edit-work" data-id="${esc(w.id)}" aria-label="'${esc(w.title)}' 수정">${ic('pencil')}수정</button><button type="button" class="del" data-act="del-work" data-id="${esc(w.id)}" aria-label="'${esc(w.title)}' 삭제">${ic('trash')}삭제</button></div></div></article>`;
 }
 const emptyBox = msg => `<div class="none" style="margin-top:24px"><p class="disp" style="font-size:1.25rem;color:var(--ink)">${msg}</p><p style="margin:4px 0 16px">검색어를 줄이거나 다른 단원·태그를 골라 보세요.</p><button type="button" class="btn" data-act="clear" style="--c300:var(--lav200);--c400:var(--lav300);--c900:var(--lav900)">필터 모두 지우기</button></div>`;
